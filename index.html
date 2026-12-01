@@ -1475,466 +1475,230 @@
       { etapa: 'Revestimentos, Piso & Acabamento', progresso: 0, custoAtual: 0, status: 'Pendente' }
     ];
 
-    function buildCatalogoCompleto() {
-      const etapasObraNovaAutonomo = [
-        {
-          nome: '01. Preparação',
-          itens: [
-            { cod: 'AUT-01.1', servico: 'Limpeza do terreno', unid: 'm²', minimo: 8, maximo: 15, valor: 11.5 },
-            { cod: 'AUT-01.2', servico: 'Capinação e retirada de vegetação', unid: 'm²', minimo: 6, maximo: 12, valor: 9 },
-            { cod: 'AUT-01.3', servico: 'Locação da obra', unid: 'm²', minimo: 8, maximo: 15, valor: 11.5 },
-            { cod: 'AUT-01.4', servico: 'Gabarito da construção', unid: 'm²', minimo: 12, maximo: 20, valor: 16 },
-            { cod: 'AUT-01.5', servico: 'Escavação manual', unid: 'm³', minimo: 80, maximo: 140, valor: 110 }
-          ]
-        },
-        {
-          nome: '02. Fundação',
-          itens: [
-            { cod: 'AUT-02.1', servico: 'Abertura de valas', unid: 'm³', minimo: 80, maximo: 130, valor: 105 },
-            { cod: 'AUT-02.2', servico: 'Montagem de formas', unid: 'm²', minimo: 55, maximo: 85, valor: 70 },
-            { cod: 'AUT-02.3', servico: 'Armação de ferragens', unid: 'kg', minimo: 2.5, maximo: 4.5, valor: 3.5 },
-            { cod: 'AUT-02.4', servico: 'Concretagem de sapatas', unid: 'm³', minimo: 180, maximo: 280, valor: 230 },
-            { cod: 'AUT-02.5', servico: 'Baldrame', unid: 'm', minimo: 80, maximo: 130, valor: 105 },
-            { cod: 'AUT-02.6', servico: 'Impermeabilização de baldrame', unid: 'm²', minimo: 25, maximo: 45, valor: 35 }
-          ]
-        },
-        {
-          nome: '03. Estrutura',
-          itens: [
-            { cod: 'AUT-03.1', servico: 'Montagem de pilares', unid: 'm³', minimo: 450, maximo: 700, valor: 575 },
-            { cod: 'AUT-03.2', servico: 'Montagem de vigas', unid: 'm³', minimo: 450, maximo: 700, valor: 575 },
-            { cod: 'AUT-03.3', servico: 'Montagem de laje', unid: 'm²', minimo: 45, maximo: 75, valor: 60 },
-            { cod: 'AUT-03.4', servico: 'Concretagem de laje', unid: 'm²', minimo: 30, maximo: 50, valor: 40 },
-            { cod: 'AUT-03.5', servico: 'Escoramento', unid: 'm²', minimo: 20, maximo: 35, valor: 27.5 }
-          ]
-        },
-        {
-          nome: '04. Alvenaria',
-          itens: [
-            { cod: 'AUT-04.1', servico: 'Assentamento de tijolos', unid: 'm²', minimo: 55, maximo: 85, valor: 70 },
-            { cod: 'AUT-04.2', servico: 'Alvenaria de blocos de concreto', unid: 'm²', minimo: 55, maximo: 90, valor: 72.5 },
-            { cod: 'AUT-04.3', servico: 'Vergas e contravergas', unid: 'm', minimo: 30, maximo: 50, valor: 40 },
-            { cod: 'AUT-04.4', servico: 'Encunhamento', unid: 'm', minimo: 20, maximo: 35, valor: 27.5 }
-          ]
-        },
-        {
-          nome: '05. Cobertura',
-          itens: [
-            { cod: 'AUT-05.1', servico: 'Estrutura de madeira', unid: 'm²', minimo: 55, maximo: 90, valor: 72.5 },
-            { cod: 'AUT-05.2', servico: 'Estrutura metálica', unid: 'm²', minimo: 45, maximo: 80, valor: 62.5 },
-            { cod: 'AUT-05.3', servico: 'Colocação de telhas', unid: 'm²', minimo: 35, maximo: 60, valor: 47.5 },
-            { cod: 'AUT-05.4', servico: 'Instalação de cumeeira', unid: 'm', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'AUT-05.5', servico: 'Instalação de calhas', unid: 'm', minimo: 30, maximo: 55, valor: 42.5 }
-          ]
-        },
-        {
-          nome: '06. Reboco e revestimento',
-          itens: [
-            { cod: 'AUT-06.1', servico: 'Chapisco', unid: 'm²', minimo: 8, maximo: 14, valor: 11 },
-            { cod: 'AUT-06.2', servico: 'Emboço', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'AUT-06.3', servico: 'Reboco', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'AUT-06.4', servico: 'Contrapiso', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'AUT-06.5', servico: 'Regularização de piso', unid: 'm²', minimo: 15, maximo: 25, valor: 20 }
-          ]
-        },
-        {
-          nome: '07. Pisos e revestimentos',
-          itens: [
-            { cod: 'AUT-07.1', servico: 'Assentamento de piso cerâmico', unid: 'm²', minimo: 40, maximo: 65, valor: 52.5 },
-            { cod: 'AUT-07.2', servico: 'Assentamento de porcelanato', unid: 'm²', minimo: 65, maximo: 110, valor: 87.5 },
-            { cod: 'AUT-07.3', servico: 'Revestimento de paredes', unid: 'm²', minimo: 45, maximo: 75, valor: 60 },
-            { cod: 'AUT-07.4', servico: 'Rodapé cerâmico', unid: 'm', minimo: 12, maximo: 22, valor: 17 },
-            { cod: 'AUT-07.5', servico: 'Rejuntamento', unid: 'm²', minimo: 8, maximo: 15, valor: 11.5 }
-          ]
-        },
-        {
-          nome: '08. Instalações elétricas',
-          itens: [
-            { cod: 'AUT-08.1', servico: 'Instalação de ponto elétrico', unid: 'un', minimo: 100, maximo: 180, valor: 140 },
-            { cod: 'AUT-08.2', servico: 'Instalação de tomadas', unid: 'un', minimo: 25, maximo: 45, valor: 35 },
-            { cod: 'AUT-08.3', servico: 'Instalação de interruptores', unid: 'un', minimo: 25, maximo: 45, valor: 35 },
-            { cod: 'AUT-08.4', servico: 'Montagem de quadro elétrico', unid: 'un', minimo: 350, maximo: 650, valor: 500 },
-            { cod: 'AUT-08.5', servico: 'Instalação de luminárias', unid: 'un', minimo: 40, maximo: 80, valor: 60 }
-          ]
-        },
-        {
-          nome: '09. Instalações hidráulicas',
-          itens: [
-            { cod: 'AUT-09.1', servico: 'Ponto de água', unid: 'un', minimo: 120, maximo: 200, valor: 160 },
-            { cod: 'AUT-09.2', servico: 'Ponto de esgoto', unid: 'un', minimo: 120, maximo: 200, valor: 160 },
-            { cod: 'AUT-09.3', servico: 'Instalação de vaso sanitário', unid: 'un', minimo: 150, maximo: 250, valor: 200 },
-            { cod: 'AUT-09.4', servico: 'Instalação de lavatório', unid: 'un', minimo: 120, maximo: 200, valor: 160 },
-            { cod: 'AUT-09.5', servico: 'Instalação de torneira', unid: 'un', minimo: 50, maximo: 90, valor: 70 },
-            { cod: 'AUT-09.6', servico: 'Instalação de chuveiro', unid: 'un', minimo: 60, maximo: 100, valor: 80 }
-          ]
-        },
-        {
-          nome: '10. Forros',
-          itens: [
-            { cod: 'AUT-10.1', servico: 'Forro de PVC', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'AUT-10.2', servico: 'Forro de drywall', unid: 'm²', minimo: 45, maximo: 75, valor: 60 },
-            { cod: 'AUT-10.3', servico: 'Forro de gesso', unid: 'm²', minimo: 40, maximo: 65, valor: 52.5 }
-          ]
-        },
-        {
-          nome: '11. Esquadrias',
-          itens: [
-            { cod: 'AUT-11.1', servico: 'Instalação de porta', unid: 'un', minimo: 150, maximo: 250, valor: 200 },
-            { cod: 'AUT-11.2', servico: 'Instalação de janela', unid: 'un', minimo: 120, maximo: 220, valor: 170 },
-            { cod: 'AUT-11.3', servico: 'Instalação de fechaduras', unid: 'un', minimo: 50, maximo: 90, valor: 70 }
-          ]
-        },
-        {
-          nome: '12. Pintura',
-          itens: [
-            { cod: 'AUT-12.1', servico: 'Selador', unid: 'm²', minimo: 5, maximo: 9, valor: 7 },
-            { cod: 'AUT-12.2', servico: 'Massa corrida', unid: 'm²', minimo: 18, maximo: 28, valor: 23 },
-            { cod: 'AUT-12.3', servico: 'Lixamento', unid: 'm²', minimo: 5, maximo: 9, valor: 7 },
-            { cod: 'AUT-12.4', servico: 'Pintura interna', unid: 'm²', minimo: 15, maximo: 25, valor: 20 },
-            { cod: 'AUT-12.5', servico: 'Pintura externa', unid: 'm²', minimo: 18, maximo: 30, valor: 24 },
-            { cod: 'AUT-12.6', servico: 'Pintura de portas', unid: 'un', minimo: 100, maximo: 180, valor: 140 }
-          ]
-        },
-        {
-          nome: '13. Finalização',
-          itens: [
-            { cod: 'AUT-13.1', servico: 'Limpeza pós-obra', unid: 'm²', minimo: 12, maximo: 22, valor: 17 },
-            { cod: 'AUT-13.2', servico: 'Acabamentos gerais', unid: 'dia', minimo: 250, maximo: 400, valor: 325 }
-          ]
-        }
-      ];
+   function escalaItemTabela(item, fator) {
+  const arred = (n) => Math.round((Number(n) || 0) * fator * 100) / 100;
+  return {
+    ...item,
+    minimo: arred(item.minimo),
+    maximo: arred(item.maximo),
+    valor: arred(item.valor)
+  };
+}
 
-      const etapasReformaAutonomo = [
-        {
-          nome: '01. Demolição',
-          itens: [
-            { cod: 'REF-01.1', servico: 'Demolição de parede', unid: 'm²', minimo: 35, maximo: 60, valor: 47.5 },
-            { cod: 'REF-01.2', servico: 'Retirada de piso cerâmico', unid: 'm²', minimo: 20, maximo: 35, valor: 27.5 },
-            { cod: 'REF-01.3', servico: 'Retirada de porcelanato', unid: 'm²', minimo: 30, maximo: 50, valor: 40 },
-            { cod: 'REF-01.4', servico: 'Retirada de revestimento de parede', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'REF-01.5', servico: 'Demolição de contrapiso', unid: 'm²', minimo: 25, maximo: 45, valor: 35 },
-            { cod: 'REF-01.6', servico: 'Retirada de portas', unid: 'un', minimo: 50, maximo: 90, valor: 70 },
-            { cod: 'REF-01.7', servico: 'Retirada de janelas', unid: 'un', minimo: 60, maximo: 120, valor: 90 }
-          ]
-        },
-        {
-          nome: '02. Alvenaria',
-          itens: [
-            { cod: 'REF-02.1', servico: 'Construção de parede', unid: 'm²', minimo: 65, maximo: 95, valor: 80 },
-            { cod: 'REF-02.2', servico: 'Fechamento de vãos', unid: 'm²', minimo: 60, maximo: 90, valor: 75 },
-            { cod: 'REF-02.3', servico: 'Abertura de vãos', unid: 'un', minimo: 180, maximo: 350, valor: 265 },
-            { cod: 'REF-02.4', servico: 'Construção de divisórias', unid: 'm²', minimo: 55, maximo: 90, valor: 72.5 }
-          ]
-        },
-        {
-          nome: '03. Reboco',
-          itens: [
-            { cod: 'REF-03.1', servico: 'Recuperação de reboco', unid: 'm²', minimo: 25, maximo: 45, valor: 35 },
-            { cod: 'REF-03.2', servico: 'Chapisco', unid: 'm²', minimo: 10, maximo: 16, valor: 13 },
-            { cod: 'REF-03.3', servico: 'Emboço', unid: 'm²', minimo: 30, maximo: 45, valor: 37.5 },
-            { cod: 'REF-03.4', servico: 'Reboco', unid: 'm²', minimo: 30, maximo: 45, valor: 37.5 }
-          ]
-        },
-        {
-          nome: '04. Pisos',
-          itens: [
-            { cod: 'REF-04.1', servico: 'Retirada e preparação de piso', unid: 'm²', minimo: 25, maximo: 45, valor: 35 },
-            { cod: 'REF-04.2', servico: 'Assentamento de cerâmica', unid: 'm²', minimo: 45, maximo: 70, valor: 57.5 },
-            { cod: 'REF-04.3', servico: 'Assentamento de porcelanato', unid: 'm²', minimo: 70, maximo: 120, valor: 95 },
-            { cod: 'REF-04.4', servico: 'Troca de rodapé', unid: 'm', minimo: 15, maximo: 25, valor: 20 },
-            { cod: 'REF-04.5', servico: 'Nivelamento de piso', unid: 'm²', minimo: 25, maximo: 45, valor: 35 }
-          ]
-        },
-        {
-          nome: '05. Banheiros',
-          itens: [
-            { cod: 'REF-05.1', servico: 'Reforma completa de banheiro (serviço global)', unid: 'm²', minimo: 500, maximo: 850, valor: 675 },
-            { cod: 'REF-05.2', servico: 'Impermeabilização', unid: 'm²', minimo: 35, maximo: 65, valor: 50 },
-            { cod: 'REF-05.3', servico: 'Instalação de nicho', unid: 'un', minimo: 180, maximo: 350, valor: 265 },
-            { cod: 'REF-05.4', servico: 'Instalação de box', unid: 'un', minimo: 150, maximo: 250, valor: 200 },
-            { cod: 'REF-05.5', servico: 'Instalação de louças', unid: 'un', minimo: 120, maximo: 250, valor: 185 }
-          ]
-        },
-        {
-          nome: '06. Cozinhas',
-          itens: [
-            { cod: 'REF-06.1', servico: 'Assentamento de revestimentos', unid: 'm²', minimo: 45, maximo: 75, valor: 60 },
-            { cod: 'REF-06.2', servico: 'Instalação de bancada', unid: 'un', minimo: 180, maximo: 350, valor: 265 },
-            { cod: 'REF-06.3', servico: 'Instalação de cuba', unid: 'un', minimo: 100, maximo: 180, valor: 140 },
-            { cod: 'REF-06.4', servico: 'Adequação hidráulica', unid: 'pt', minimo: 150, maximo: 250, valor: 200 }
-          ]
-        },
-        {
-          nome: '07. Elétrica',
-          itens: [
-            { cod: 'REF-07.1', servico: 'Troca de ponto elétrico', unid: 'un', minimo: 100, maximo: 180, valor: 140 },
-            { cod: 'REF-07.2', servico: 'Substituição de fiação', unid: 'pt', minimo: 80, maximo: 150, valor: 115 },
-            { cod: 'REF-07.3', servico: 'Instalação de tomadas', unid: 'un', minimo: 30, maximo: 50, valor: 40 },
-            { cod: 'REF-07.4', servico: 'Troca de quadro elétrico', unid: 'un', minimo: 350, maximo: 650, valor: 500 }
-          ]
-        },
-        {
-          nome: '08. Hidráulica',
-          itens: [
-            { cod: 'REF-08.1', servico: 'Troca de ponto hidráulico', unid: 'un', minimo: 130, maximo: 220, valor: 175 },
-            { cod: 'REF-08.2', servico: 'Substituição de tubulação', unid: 'm', minimo: 35, maximo: 70, valor: 52.5 },
-            { cod: 'REF-08.3', servico: 'Deslocamento de ponto', unid: 'un', minimo: 180, maximo: 300, valor: 240 },
-            { cod: 'REF-08.4', servico: 'Troca de registros', unid: 'un', minimo: 100, maximo: 180, valor: 140 }
-          ]
-        },
-        {
-          nome: '09. Forros',
-          itens: [
-            { cod: 'REF-09.1', servico: 'Retirada de forro antigo', unid: 'm²', minimo: 15, maximo: 25, valor: 20 },
-            { cod: 'REF-09.2', servico: 'Instalação de PVC', unid: 'm²', minimo: 30, maximo: 45, valor: 37.5 },
-            { cod: 'REF-09.3', servico: 'Instalação de drywall', unid: 'm²', minimo: 50, maximo: 80, valor: 65 },
-            { cod: 'REF-09.4', servico: 'Reparo de gesso', unid: 'm²', minimo: 35, maximo: 60, valor: 47.5 }
-          ]
-        },
-        {
-          nome: '10. Pintura',
-          itens: [
-            { cod: 'REF-10.1', servico: 'Preparação de paredes', unid: 'm²', minimo: 8, maximo: 15, valor: 11.5 },
-            { cod: 'REF-10.2', servico: 'Massa corrida', unid: 'm²', minimo: 20, maximo: 30, valor: 25 },
-            { cod: 'REF-10.3', servico: 'Pintura interna', unid: 'm²', minimo: 18, maximo: 28, valor: 23 },
-            { cod: 'REF-10.4', servico: 'Pintura externa', unid: 'm²', minimo: 20, maximo: 35, valor: 27.5 },
-            { cod: 'REF-10.5', servico: 'Pintura de portões', unid: 'm²', minimo: 35, maximo: 60, valor: 47.5 }
-          ]
-        },
-        {
-          nome: '11. Finalização',
-          itens: [
-            { cod: 'REF-11.1', servico: 'Limpeza pós-reforma', unid: 'm²', minimo: 15, maximo: 25, valor: 20 },
-            { cod: 'REF-11.2', servico: 'Acabamentos gerais', unid: 'dia', minimo: 250, maximo: 400, valor: 325 }
-          ]
-        }
-      ];
-
-      const etapasObraNovaConstrutora = [
-        {
-          nome: '01. Preparação',
-          itens: [
-            { cod: 'EMP-01.1', servico: 'Limpeza do terreno', unid: 'm²', minimo: 12, maximo: 22, valor: 17 },
-            { cod: 'EMP-01.2', servico: 'Locação da obra', unid: 'm²', minimo: 12, maximo: 22, valor: 17 }
-          ]
-        },
-        {
-          nome: '02. Fundação',
-          itens: [
-            { cod: 'EMP-02.1', servico: 'Escavação manual', unid: 'm³', minimo: 110, maximo: 190, valor: 150 },
-            { cod: 'EMP-02.2', servico: 'Montagem de formas', unid: 'm²', minimo: 75, maximo: 120, valor: 97.5 },
-            { cod: 'EMP-02.3', servico: 'Armação de ferragens', unid: 'kg', minimo: 3.5, maximo: 6, valor: 4.75 },
-            { cod: 'EMP-02.4', servico: 'Concretagem de sapatas', unid: 'm³', minimo: 250, maximo: 400, valor: 325 },
-            { cod: 'EMP-02.5', servico: 'Baldrame', unid: 'm', minimo: 110, maximo: 185, valor: 147.5 }
-          ]
-        },
-        {
-          nome: '03. Estrutura',
-          itens: [
-            { cod: 'EMP-03.1', servico: 'Montagem de pilares', unid: 'm³', minimo: 600, maximo: 950, valor: 775 },
-            { cod: 'EMP-03.2', servico: 'Montagem de vigas', unid: 'm³', minimo: 600, maximo: 950, valor: 775 },
-            { cod: 'EMP-03.3', servico: 'Montagem de laje', unid: 'm²', minimo: 60, maximo: 100, valor: 80 }
-          ]
-        },
-        {
-          nome: '04. Alvenaria',
-          itens: [
-            { cod: 'EMP-04.1', servico: 'Assentamento de tijolos', unid: 'm²', minimo: 75, maximo: 115, valor: 95 }
-          ]
-        },
-        {
-          nome: '05. Cobertura',
-          itens: [
-            { cod: 'EMP-05.1', servico: 'Estrutura de madeira', unid: 'm²', minimo: 75, maximo: 125, valor: 100 },
-            { cod: 'EMP-05.2', servico: 'Colocação de telhas', unid: 'm²', minimo: 50, maximo: 85, valor: 67.5 }
-          ]
-        },
-        {
-          nome: '06. Reboco',
-          itens: [
-            { cod: 'EMP-06.1', servico: 'Chapisco', unid: 'm²', minimo: 11, maximo: 19, valor: 15 },
-            { cod: 'EMP-06.2', servico: 'Emboço', unid: 'm²', minimo: 33, maximo: 55, valor: 44 },
-            { cod: 'EMP-06.3', servico: 'Reboco', unid: 'm²', minimo: 33, maximo: 55, valor: 44 }
-          ]
-        },
-        {
-          nome: '07. Pisos',
-          itens: [
-            { cod: 'EMP-07.1', servico: 'Assentamento cerâmico', unid: 'm²', minimo: 55, maximo: 90, valor: 72.5 },
-            { cod: 'EMP-07.2', servico: 'Assentamento porcelanato', unid: 'm²', minimo: 85, maximo: 150, valor: 117.5 }
-          ]
-        },
-        {
-          nome: '08. Instalações elétricas',
-          itens: [
-            { cod: 'EMP-08.1', servico: 'Instalação de ponto elétrico', unid: 'un', minimo: 140, maximo: 250, valor: 195 }
-          ]
-        },
-        {
-          nome: '09. Instalações hidráulicas',
-          itens: [
-            { cod: 'EMP-09.1', servico: 'Instalação de ponto hidráulico', unid: 'un', minimo: 165, maximo: 280, valor: 222.5 }
-          ]
-        },
-        {
-          nome: '10. Forros',
-          itens: [
-            { cod: 'EMP-10.1', servico: 'Instalação de drywall', unid: 'm²', minimo: 60, maximo: 105, valor: 82.5 }
-          ]
-        },
-        {
-          nome: '12. Pintura',
-          itens: [
-            { cod: 'EMP-12.1', servico: 'Massa corrida', unid: 'm²', minimo: 25, maximo: 40, valor: 32.5 },
-            { cod: 'EMP-12.2', servico: 'Pintura interna', unid: 'm²', minimo: 20, maximo: 35, valor: 27.5 },
-            { cod: 'EMP-12.3', servico: 'Pintura externa', unid: 'm²', minimo: 25, maximo: 42, valor: 33.5 }
-          ]
-        },
-        {
-          nome: '13. Finalização',
-          itens: [
-            { cod: 'EMP-13.1', servico: 'Limpeza pós-obra', unid: 'm²', minimo: 16, maximo: 30, valor: 23 }
-          ]
-        }
-      ];
-
-      const etapasReformaConstrutora = [
-        {
-          nome: '01. Demolição',
-          itens: [
-            { cod: 'EMPR-01.1', servico: 'Demolição de parede', unid: 'm²', minimo: 45, maximo: 85, valor: 65 },
-            { cod: 'EMPR-01.2', servico: 'Retirada de piso', unid: 'm²', minimo: 28, maximo: 50, valor: 39 },
-            { cod: 'EMPR-01.3', servico: 'Retirada de revestimento', unid: 'm²', minimo: 33, maximo: 58, valor: 45.5 }
-          ]
-        },
-        {
-          nome: '02. Alvenaria',
-          itens: [
-            { cod: 'EMPR-02.1', servico: 'Construção de parede', unid: 'm²', minimo: 85, maximo: 130, valor: 107.5 },
-            { cod: 'EMPR-02.2', servico: 'Fechamento de vãos', unid: 'm²', minimo: 80, maximo: 125, valor: 102.5 }
-          ]
-        },
-        {
-          nome: '03. Reboco',
-          itens: [
-            { cod: 'EMPR-03.1', servico: 'Recuperação de reboco', unid: 'm²', minimo: 35, maximo: 60, valor: 47.5 }
-          ]
-        },
-        {
-          nome: '04. Pisos',
-          itens: [
-            { cod: 'EMPR-04.1', servico: 'Assentamento cerâmico', unid: 'm²', minimo: 60, maximo: 95, valor: 77.5 },
-            { cod: 'EMPR-04.2', servico: 'Assentamento porcelanato', unid: 'm²', minimo: 90, maximo: 165, valor: 127.5 }
-          ]
-        },
-        {
-          nome: '05. Banheiros',
-          itens: [
-            { cod: 'EMPR-05.1', servico: 'Reforma completa (serviço global)', unid: 'm²', minimo: 650, maximo: 1150, valor: 900 },
-            { cod: 'EMPR-05.2', servico: 'Impermeabilização', unid: 'm²', minimo: 45, maximo: 90, valor: 67.5 }
-          ]
-        },
-        {
-          nome: '06. Cozinhas',
-          itens: [
-            { cod: 'EMPR-06.1', servico: 'Assentamento de revestimento', unid: 'm²', minimo: 60, maximo: 105, valor: 82.5 }
-          ]
-        },
-        {
-          nome: '07. Elétrica',
-          itens: [
-            { cod: 'EMPR-07.1', servico: 'Troca de ponto elétrico', unid: 'un', minimo: 140, maximo: 250, valor: 195 }
-          ]
-        },
-        {
-          nome: '08. Hidráulica',
-          itens: [
-            { cod: 'EMPR-08.1', servico: 'Troca de ponto hidráulico', unid: 'un', minimo: 180, maximo: 300, valor: 240 },
-            { cod: 'EMPR-08.2', servico: 'Substituição de tubulação', unid: 'm', minimo: 45, maximo: 95, valor: 70 }
-          ]
-        },
-        {
-          nome: '09. Forros',
-          itens: [
-            { cod: 'EMPR-09.1', servico: 'Instalação de PVC', unid: 'm²', minimo: 40, maximo: 65, valor: 52.5 },
-            { cod: 'EMPR-09.2', servico: 'Instalação de drywall', unid: 'm²', minimo: 65, maximo: 115, valor: 90 }
-          ]
-        },
-        {
-          nome: '10. Pintura',
-          itens: [
-            { cod: 'EMPR-10.1', servico: 'Preparação de paredes', unid: 'm²', minimo: 12, maximo: 22, valor: 17 },
-            { cod: 'EMPR-10.2', servico: 'Massa corrida', unid: 'm²', minimo: 27, maximo: 42, valor: 34.5 },
-            { cod: 'EMPR-10.3', servico: 'Pintura interna', unid: 'm²', minimo: 24, maximo: 40, valor: 32 },
-            { cod: 'EMPR-10.4', servico: 'Pintura externa', unid: 'm²', minimo: 28, maximo: 48, valor: 38 }
-          ]
-        },
-        {
-          nome: '11. Finalização',
-          itens: [
-            { cod: 'EMPR-11.1', servico: 'Limpeza pós-reforma', unid: 'm²', minimo: 20, maximo: 35, valor: 27.5 }
-          ]
-        }
-      ];
-
-      return {
-        AUTONOMO: {
-          OBRA_NOVA: {
-            badge: 'TABELA 1 • AUTÔNOMO',
-            titulo: 'Construção do Zero | Profissional Autônomo',
-            subtitulo: 'Mão de obra sem materiais • Referência SP (Nov/2026)',
-            indicadores: [
-              ['ETAPAS DETALHADAS', `${etapasObraNovaAutonomo.length} Etapas`],
-              ['PEDREIRO / OFICIAL', 'R$ 200 - 250'],
-              ['AJUDANTE / SERVENTE', 'R$ 100 - 130'],
-              ['ENQUADRAMENTO', 'Mão de Obra']
-            ],
-            etapas: etapasObraNovaAutonomo
-          },
-          REFORMA: {
-            badge: 'TABELA 2 • AUTÔNOMO',
-            titulo: 'Reforma Residencial | Profissional Autônomo',
-            subtitulo: 'Mão de obra sem materiais • Referência SP (Nov/2026)',
-            indicadores: [
-              ['ETAPAS DETALHADAS', `${etapasReformaAutonomo.length} Etapas`],
-              ['PEDREIRO / OFICIAL', 'R$ 220 - 260'],
-              ['AJUDANTE / SERVENTE', 'R$ 110 - 140'],
-              ['ENQUADRAMENTO', 'Reforma']
-            ],
-            etapas: etapasReformaAutonomo
-          }
-        },
-        CONSTRUTOR: {
-          OBRA_NOVA: {
-            badge: 'TABELA 3 • CONSTRUTORA',
-            titulo: 'Construção do Zero | Construtora',
-            subtitulo: 'Mão de obra sem materiais • Referência SP (Nov/2026)',
-            indicadores: [
-              ['ETAPAS DETALHADAS', `${etapasObraNovaConstrutora.length} Etapas`],
-              ['EQUIPE TÉCNICA (DIA)', 'R$ 360 - 450'],
-              ['COMPOSIÇÃO', 'Construtora'],
-              ['ENQUADRAMENTO', 'Construção']
-            ],
-            etapas: etapasObraNovaConstrutora
-          },
-          REFORMA: {
-            badge: 'TABELA 4 • CONSTRUTORA',
-            titulo: 'Reforma Residencial | Construtora',
-            subtitulo: 'Mão de obra sem materiais • Referência SP (Nov/2026)',
-            indicadores: [
-              ['ETAPAS DETALHADAS', `${etapasReformaConstrutora.length} Etapas`],
-              ['EQUIPE TÉCNICA (DIA)', 'R$ 380 - 460'],
-              ['COMPOSIÇÃO', 'Construtora'],
-              ['ENQUADRAMENTO', 'Reforma']
-            ],
-            etapas: etapasReformaConstrutora
-          }
-        }
-      };
+function buildCatalogoCompleto() {
+  const obraNovaBase = [
+    {
+      nome: 'Etapa 1: Serviços Preliminares e Infraestrutura (Fase Inicial)',
+      itens: [
+        { cod: '1.1', servico: 'Limpeza do terreno, gabarito e marcação da obra', unid: 'm²', minimo: 16, maximo: 24, valor: 19.5 },
+        { cod: '1.2', servico: 'Escavação manual para baldrame/sapatas (solo normal)', unid: 'm³', minimo: 70, maximo: 95, valor: 80 },
+        { cod: '1.3', servico: 'Montagem de caixaria de madeira para fundação', unid: 'm linear', minimo: 30, maximo: 42, valor: 35 },
+        { cod: '1.4', servico: 'Corte, dobra e armação de ferragens para baldrame/sapatas', unid: 'kg', minimo: 4, maximo: 5.5, valor: 4.5 },
+        { cod: '1.5', servico: 'Concretagem de baldrame/sapatas e impermeabilização da base', unid: 'm linear', minimo: 42, maximo: 58, valor: 48 }
+      ]
+    },
+    {
+      nome: 'Etapa 2: Elevação e Estrutura (Superestrutura / Estrutural)',
+      itens: [
+        { cod: '2.1', servico: 'Alvenaria de vedação (bloco cerâmico 11,5x19x29 ou 14x19x29)', unid: 'm²', minimo: 48, maximo: 66, valor: 56 },
+        { cod: '2.2', servico: 'Alvenaria estrutural de bloco de concreto (pré-preenchido)', unid: 'm²', minimo: 62, maximo: 84, valor: 72 },
+        { cod: '2.3', servico: 'Caixaria, armação e concretagem de pilares e colunas', unid: 'm linear', minimo: 52, maximo: 70, valor: 60 },
+        { cod: '2.4', servico: 'Vigas de amarrações superiores e vergas/contravergas', unid: 'm linear', minimo: 38, maximo: 54, valor: 45 },
+        { cod: '2.5', servico: 'Montagem e escoramento de laje pré-moldada (treliçada) com EPS', unid: 'm²', minimo: 35, maximo: 50, valor: 42 },
+        { cod: '2.6', servico: 'Concretagem de capa de laje (lançamento e sarrafeamento)', unid: 'm²', minimo: 20, maximo: 30, valor: 24 }
+      ]
+    },
+    {
+      nome: 'Etapa 3: Cobertura e Telhado (Proteção)',
+      itens: [
+        { cod: '3.1', servico: 'Estrutura de madeira para telhado (enraiamento, ripas e caibros)', unid: 'm²', minimo: 54, maximo: 75, valor: 62 },
+        { cod: '3.2', servico: 'Estrutura metálica leve para telha termoacústica / galvalume', unid: 'm²', minimo: 44, maximo: 65, valor: 52 },
+        { cod: '3.3', servico: 'Assentamento de telhas cerâmicas / de concreto', unid: 'm²', minimo: 28, maximo: 44, valor: 35 },
+        { cod: '3.4', servico: 'Instalação de rufos, calhas e pingadeiras galvanizadas', unid: 'm linear', minimo: 24, maximo: 38, valor: 30 }
+      ]
+    },
+    {
+      nome: 'Etapa 4: Revestimentos Brutos e Regularização (Preparação)',
+      itens: [
+        { cod: '4.1', servico: 'Chapisco interno e externo em paredes/tetos', unid: 'm²', minimo: 10, maximo: 16.5, valor: 13 },
+        { cod: '4.2', servico: 'Emboço / Reboco interno sarrafeado e desempenado (massa única)', unid: 'm²', minimo: 28, maximo: 42, valor: 35 },
+        { cod: '4.3', servico: 'Reboco externo / Fachada (inclui montagem de andaime simples)', unid: 'm²', minimo: 38, maximo: 56, valor: 46 },
+        { cod: '4.4', servico: 'Contrapiso para regularização de pavimento (espessura até 5 cm)', unid: 'm²', minimo: 24, maximo: 38, valor: 30 },
+        { cod: '4.5', servico: 'Impermeabilização de áreas molhadas (banheiros, sacadas, box)', unid: 'm²', minimo: 30, maximo: 48, valor: 38 }
+      ]
+    },
+    {
+      nome: 'Etapa 5: Instalações Hidráulicas e Elétricas (Mão de Obra Técnica)',
+      itens: [
+        { cod: '5.1', servico: 'Instalação elétrica bruta (rasgo de parede, eletrodutos, caixas 4x2)', unid: 'ponto', minimo: 48, maximo: 75, valor: 60 },
+        { cod: '5.2', servico: 'Passagem de fios, montagem do QDF e instalação de tomadas/interruptores', unid: 'ponto', minimo: 38, maximo: 65, valor: 50 },
+        { cod: '5.3', servico: 'Instalação hidráulica de água fria/quente e esgoto por ambiente', unid: 'ponto', minimo: 140, maximo: 220, valor: 175 },
+        { cod: '5.4', servico: 'Passagem de rede de água e esgoto primária (tubulação central)', unid: 'm linear', minimo: 30, maximo: 50, valor: 38 }
+      ]
+    },
+    {
+      nome: 'Etapa 6: Revestimentos Finos, Pisos e Acabamentos',
+      itens: [
+        { cod: '6.1', servico: 'Assentamento de pisos cerâmicos padrão (até 60x60 cm)', unid: 'm²', minimo: 34, maximo: 52, valor: 42 },
+        { cod: '6.2', servico: 'Assentamento de porcelanato retificado (até 80x80 cm) com nivelador', unid: 'm²', minimo: 55, maximo: 92, valor: 70 },
+        { cod: '6.3', servico: 'Porcelanato de grandes formatos / Lastras (> 90x90 cm)', unid: 'm²', minimo: 120, maximo: 195, valor: 145 },
+        { cod: '6.4', servico: 'Instalação de rodapé em cerâmica/porcelanato ou poliestireno', unid: 'm linear', minimo: 15, maximo: 26, valor: 20 },
+        { cod: '6.5', servico: 'Forro de drywall / gesso acartonado estruturado (inclui tratamento de junta)', unid: 'm²', minimo: 42, maximo: 65, valor: 52 }
+      ]
+    },
+    {
+      nome: 'Etapas 7 & 8: Pintura, Texturas, Pistola/Compressor & Finalização',
+      itens: [
+        { cod: '7.1', servico: 'Pintura simples interna (fundo selador + 2 demãos de tinta látex acrílica)', unid: 'm²', minimo: 19, maximo: 30, valor: 24 },
+        { cod: '7.2', servico: 'Pintura completa com aplicação de 2 demãos de massa corrida/acrílica e lixamento', unid: 'm²', minimo: 34, maximo: 52, valor: 42 },
+        { cod: '7.3', servico: 'Pintura residencial com pistola elétrica / compressor (acabamento uniforme)', unid: 'm²', minimo: 26, maximo: 45, valor: 34 },
+        { cod: '7.4', servico: 'Aplicação de textura acrílica / grafiato desempenado em fachada ou parede', unid: 'm²', minimo: 25, maximo: 42, valor: 32 },
+        { cod: '7.5', servico: 'Aplicação de textura projetada (com pistola / compressor de alta vazão)', unid: 'm²', minimo: 35, maximo: 58, valor: 44 },
+        { cod: '7.6', servico: 'Efeito decorativo / cimento queimado / marmorizado / verniz ou resina protetora', unid: 'm²', minimo: 40, maximo: 70, valor: 52 },
+        { cod: '7.7', servico: 'Instalação de louças sanitárias, pias, torneiras e metais decorativos', unid: 'unidade', minimo: 80, maximo: 140, valor: 105 },
+        { cod: '7.8', servico: 'Instalação de portas prontas de madeira com aduela e guarnições', unid: 'unidade', minimo: 150, maximo: 240, valor: 195 },
+        { cod: '7.9', servico: 'Limpeza pós-obra e remoção de entulho até caçamba', unid: 'm²', minimo: 14, maximo: 24, valor: 18 }
+      ]
     }
+  ];
 
-    const TABELAS_SP = buildCatalogoCompleto();
+  const reformaBase = [
+    {
+      nome: 'Etapa 1: Demolições, Retiradas e Preparação do Canteiro (Desconstrução)',
+      itens: [
+        { cod: '1.1', servico: 'Demolição manual de alvenaria de tijolo/bloco (sem reaproveitamento)', unid: 'm²', minimo: 55, maximo: 85, valor: 68 },
+        { cod: '1.2', servico: 'Demolição manual de piso cerâmico ou porcelanato com camada de regularização', unid: 'm²', minimo: 20, maximo: 30, valor: 24 },
+        { cod: '1.3', servico: 'Retirada de revestimento cerâmico de azulejos em paredes (com argamassa)', unid: 'm²', minimo: 22, maximo: 32, valor: 26 },
+        { cod: '1.4', servico: 'Retirada de portas e janelas de madeira/alumínio com aduela e guarnições', unid: 'unidade', minimo: 55, maximo: 88, valor: 70 },
+        { cod: '1.5', servico: 'Retirada de louças sanitárias, pias, bancadas e metais sem danificar', unid: 'unidade', minimo: 44, maximo: 66, valor: 52 },
+        { cod: '1.6', servico: 'Remoção de forro de gesso (placa acartonada ou plaquinha 60x60)', unid: 'm²', minimo: 14, maximo: 22, valor: 18 },
+        { cod: '1.7', servico: 'Carga, ensacamento e remoção manual de entulho até caçamba', unid: 'm³', minimo: 75, maximo: 115, valor: 92 }
+      ]
+    },
+    {
+      nome: 'Etapa 2: Adequações de Alvenaria, Aberturas e Fechamentos (Modificações)',
+      itens: [
+        { cod: '2.1', servico: 'Abertura de vãos em alvenaria para novas portas ou janelas (com viga verga)', unid: 'm²', minimo: 80, maximo: 115, valor: 95 },
+        { cod: '2.2', servico: 'Fechamento de vãos de portas ou janelas com bloco de vedação', unid: 'm²', minimo: 52, maximo: 74, valor: 62 },
+        { cod: '2.3', servico: 'Construção de novas divisórias internas em alvenaria de bloco cerâmico', unid: 'm²', minimo: 48, maximo: 66, valor: 56 },
+        { cod: '2.4', servico: 'Execução de divisórias internas leves em Drywall (chapa gesso ST/RU)', unid: 'm²', minimo: 55, maximo: 80, valor: 66 },
+        { cod: '2.5', servico: 'Chumbamento de contramarcos e aduelas de portas/janelas', unid: 'unidade', minimo: 65, maximo: 96, valor: 80 }
+      ]
+    },
+    {
+      nome: 'Etapa 3: Tratamento de Superfícies, Regularização e Reboco (Base)',
+      itens: [
+        { cod: '3.1', servico: 'Picotamento / apicoamento manual em concreto ou reboco antigo', unid: 'm²', minimo: 12, maximo: 20, valor: 16 },
+        { cod: '3.2', servico: 'Chapisco aplicado sobre alvenaria ou concreto estrutural', unid: 'm²', minimo: 10, maximo: 16.5, valor: 13 },
+        { cod: '3.3', servico: 'Emboço / Reboco de recomposição sobre novas alvenarias/rasgos (massa única)', unid: 'm²', minimo: 28, maximo: 42, valor: 35 },
+        { cod: '3.4', servico: 'Execução de contrapiso autonivelante ou tradicional', unid: 'm²', minimo: 25, maximo: 40, valor: 32 }
+      ]
+    },
+    {
+      nome: 'Etapa 4: Adequação e Troca de Instalações Elétricas (Instalações)',
+      itens: [
+        { cod: '4.1', servico: 'Abertura e fechamento de rasgos em alvenaria para conduítagem', unid: 'm linear', minimo: 20, maximo: 30, valor: 24 },
+        { cod: '4.2', servico: 'Substituição e enfiação de novos cabos flexíveis em tubulação existente', unid: 'ponto', minimo: 34, maximo: 54, valor: 42 },
+        { cod: '4.3', servico: 'Instalação de novos pontos elétricos (tomadas, interruptores, iluminação)', unid: 'ponto', minimo: 48, maximo: 75, valor: 60 },
+        { cod: '4.4', servico: 'Substituição de Quadro de Distribuição de Força (QDF) com disjuntores DIN', unid: 'unidade', minimo: 330, maximo: 520, valor: 410 }
+      ]
+    },
+    {
+      nome: 'Etapa 5: Adequação de Instalações Hidráulicas e Esgoto (Instalações)',
+      itens: [
+        { cod: '5.1', servico: 'Troca e remanejamento de pontos de água fria/quente (PPR ou PEX/PVC)', unid: 'ponto', minimo: 140, maximo: 220, valor: 175 },
+        { cod: '5.2', servico: 'Remanejamento de ramais de esgoto e ralos sifonados em reformas', unid: 'ponto', minimo: 155, maximo: 240, valor: 195 },
+        { cod: '5.3', servico: 'Troca de colunas hidráulicas ou tubulação principal subterrânea/aparente', unid: 'm linear', minimo: 38, maximo: 62, valor: 48 }
+      ]
+    },
+    {
+      nome: 'Etapa 6: Novos Revestimentos Cerâmicos, Pisos e Teto (Acabamento)',
+      itens: [
+        { cod: '6.1', servico: 'Assentamento de piso cerâmico ou azulejo em parede (padrão até 60x60 cm)', unid: 'm²', minimo: 34, maximo: 52, valor: 42 },
+        { cod: '6.2', servico: 'Assentamento de porcelanato retificado com clipe nivelador (até 80x80 cm)', unid: 'm²', minimo: 55, maximo: 92, valor: 70 },
+        { cod: '6.3', servico: 'Assentamento de piso sobre piso (com argamassa especial AC-III)', unid: 'm²', minimo: 38, maximo: 58, valor: 46 },
+        { cod: '6.4', servico: 'Montagem de forro de gesso acartonado (drywall) rebaixado com tabica', unid: 'm²', minimo: 42, maximo: 65, valor: 52 }
+      ]
+    },
+    {
+      nome: 'Etapas 7 & 8: Pintura, Textura Projetada, Pistola & Entrega Final',
+      itens: [
+        { cod: '7.1', servico: 'Pintura restaurativa (preparação de trincas, selador e 2 demãos de tinta látex)', unid: 'm²', minimo: 20, maximo: 33, valor: 26 },
+        { cod: '7.2', servico: 'Emassamento completo (2 demãos de massa corrida/acrílica, lixamento e pintura)', unid: 'm²', minimo: 34, maximo: 52, valor: 42 },
+        { cod: '7.3', servico: 'Pintura residencial com pistola elétrica / compressor (portas, grades, paredes)', unid: 'm²', minimo: 26, maximo: 45, valor: 34 },
+        { cod: '7.4', servico: 'Aplicação de textura acrílica / grafiato em reforma de fachada ou áreas internas', unid: 'm²', minimo: 25, maximo: 42, valor: 32 },
+        { cod: '7.5', servico: 'Aplicação de textura projetada (com pistola / compressor de alta vazão)', unid: 'm²', minimo: 36, maximo: 58, valor: 45 },
+        { cod: '7.6', servico: 'Polimento / vitrificação de piso de granilite, cimento queimado ou pedra', unid: 'm²', minimo: 36, maximo: 65, valor: 48 },
+        { cod: '7.7', servico: 'Instalação de novas louças sanitárias, bancadas de granito e torneiras', unid: 'unidade', minimo: 80, maximo: 140, valor: 105 },
+        { cod: '7.8', servico: 'Instalação de portas internas completas com aduela, alizares e dobradiças', unid: 'unidade', minimo: 150, maximo: 240, valor: 195 },
+        { cod: '7.9', servico: 'Limpeza pós-obra detalhada e lavagem fina de ambientes', unid: 'm²', minimo: 14, maximo: 24, valor: 18 }
+      ]
+    }
+  ];
 
+  const mapEscala = (lista, fator) =>
+    lista.map((et) => ({
+      ...et,
+      itens: et.itens.map((it) => escalaItemTabela(it, fator))
+    }));
+
+  return {
+    CONSTRUTOR: {
+      OBRA_NOVA: {
+        badge: 'TABELA SP • OBRA NOVA',
+        titulo: 'Tabela de Mão de Obra — Construção Civil (SP)',
+        subtitulo: 'Mão de obra sem materiais • Referência São Paulo (Dez/2026) • Inclui texturas e pistola',
+        indicadores: [
+          ['ESTIMATIVA MÉDIA / M²', 'R$ 820,00/m²'],
+          ['DIÁRIA PEDREIRO (REF.)', 'R$ 280 - 350'],
+          ['DIÁRIA AJUDANTE (REF.)', 'R$ 180 - 220'],
+          ['EQUIPE / APLICAÇÃO', '1 Oficial + 1 Ajudante']
+        ],
+        etapas: mapEscala(obraNovaBase, 1)
+      },
+      REFORMA: {
+        badge: 'TABELA SP • REFORMA',
+        titulo: 'Tabela de Reforma e Serviços Gerais (SP)',
+        subtitulo: 'Mão de obra sem materiais • Referência São Paulo (Dez/2026) • Remoção R$ 400/caçamba',
+        indicadores: [
+          ['MÉDIA REFORMA GERAL / M²', 'R$ 400 - 550/m²'],
+          ['DIÁRIA PEDREIRO SP', 'R$ 285 - 340'],
+          ['DIÁRIA SERVENTE SP', 'R$ 180 - 215'],
+          ['REMOÇÃO / BOTA-FORA', 'R$ 400 / caçamba']
+        ],
+        etapas: mapEscala(reformaBase, 1)
+      }
+    },
+    AUTONOMO: {
+      OBRA_NOVA: {
+        badge: 'BASE DIRETA (-12%) • OBRA NOVA',
+        titulo: 'Construção Civil — Base Direta (-12%)',
+        subtitulo: 'Mão de obra sem materiais • Referência São Paulo (Dez/2026)',
+        indicadores: [
+          ['ESTIMATIVA MÉDIA / M²', 'R$ 720,00/m²'],
+          ['DIÁRIA PEDREIRO (REF.)', 'R$ 250 - 310'],
+          ['DIÁRIA AJUDANTE (REF.)', 'R$ 160 - 195'],
+          ['COMPOSIÇÃO', 'Base Direta -12%']
+        ],
+        etapas: mapEscala(obraNovaBase, 0.88)
+      },
+      REFORMA: {
+        badge: 'BASE DIRETA (-12%) • REFORMA',
+        titulo: 'Reforma & Serviços Gerais — Base Direta (-12%)',
+        subtitulo: 'Mão de obra sem materiais • Referência São Paulo (Dez/2026)',
+        indicadores: [
+          ['MÉDIA REFORMA GERAL / M²', 'R$ 350 - 485/m²'],
+          ['DIÁRIA PEDREIRO SP', 'R$ 250 - 300'],
+          ['DIÁRIA SERVENTE SP', 'R$ 160 - 190'],
+          ['COMPOSIÇÃO', 'Base Direta -12%']
+        ],
+        etapas: mapEscala(reformaBase, 0.88)
+      }
+    }
+  };
+}
+
+const TABELAS_SP = buildCatalogoCompleto();
     const defaultState = () => ({
       empresa: {
         nome: 'CP CONSTRUÇÕES E REFORMAS',
